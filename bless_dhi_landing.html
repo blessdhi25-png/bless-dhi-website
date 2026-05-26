@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bless Dhi Hostel System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0d1b3e;
+    --indigo:  #1a2f6b;
+    --blue:    #2348c0;
+    --sky:     #4a7ff7;
+    --gold:    #c9a84c;
+    --gold2:   #e8c96a;
+    --cream:   #fdf8ee;
+    --white:   #ffffff;
+    --gray:    #8a9ab5;
+    --light:   #f0f4ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(13, 27, 62, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    transition: padding 0.3s;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.35) !important;
+    color: var(--navy) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 120px 60px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(35,72,192,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 90% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 10% 80%, rgba(26,47,107,0.5) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,127,247,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,127,247,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 820px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title .accent {
+    background: linear-gradient(135deg, var(--gold), var(--gold2), var(--sky));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 580px;
+    margin: 0 auto 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(35,72,192,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(35,72,192,0.5);
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.45);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: white;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Hero stats */
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    animation: fadeUp 0.8s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--white), rgba(255,255,255,0.7));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ── PORTALS SECTION ── */
+  .section {
+    padding: 100px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .portals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .portal-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .portal-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--card-gradient);
+    opacity: 0;
+    transition: opacity 0.4s;
+    border-radius: inherit;
+  }
+
+  .portal-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--card-accent);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3),
+                0 0 0 1px var(--card-accent);
+  }
+
+  .portal-card:hover::before { opacity: 1; }
+
+  .portal-card.admin {
+    --card-accent: rgba(201,168,76,0.4);
+    --card-gradient: linear-gradient(135deg,
+      rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .portal-card.manager {
+    --card-accent: rgba(74,127,247,0.4);
+    --card-gradient: linear-gradient(135deg,
+      rgba(74,127,247,0.06) 0%, transparent 60%);
+  }
+
+  .portal-card.client {
+    --card-accent: rgba(46,180,130,0.4);
+    --card-gradient: linear-gradient(135deg,
+      rgba(46,180,130,0.06) 0%, transparent 60%);
+  }
+
+  .portal-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .portal-card.admin .portal-icon {
+    background: rgba(201,168,76,0.15);
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.25);
+  }
+
+  .portal-card.manager .portal-icon {
+    background: rgba(74,127,247,0.15);
+    box-shadow: 0 0 0 1px rgba(74,127,247,0.25);
+  }
+
+  .portal-card.client .portal-icon {
+    background: rgba(46,180,130,0.15);
+    box-shadow: 0 0 0 1px rgba(46,180,130,0.25);
+  }
+
+  .portal-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .portal-card.admin .portal-tag {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold2);
+  }
+
+  .portal-card.manager .portal-tag {
+    background: rgba(74,127,247,0.15);
+    color: #90b4ff;
+  }
+
+  .portal-card.client .portal-tag {
+    background: rgba(46,180,130,0.15);
+    color: #6ee7c2;
+  }
+
+  .portal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .portal-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .portal-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .portal-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .portal-features li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .portal-card.admin .portal-features li::before {
+    background: var(--gold);
+  }
+
+  .portal-card.manager .portal-features li::before {
+    background: var(--sky);
+  }
+
+  .portal-card.client .portal-features li::before {
+    background: #6ee7c2;
+  }
+
+  /* ── FEATURES SECTION ── */
+  .features-section {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .feature-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .feature-dot {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(35,72,192,0.2);
+    border: 1px solid rgba(74,127,247,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-text h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+
+  .feature-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .steps-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .steps-container::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: calc(12.5% + 16px);
+    right: calc(12.5% + 16px);
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent, rgba(74,127,247,0.4),
+      rgba(74,127,247,0.4), transparent);
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--indigo);
+    border: 2px solid rgba(74,127,247,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--sky);
+    position: relative;
+  }
+
+  .step-num::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: rgba(74,127,247,0.1);
+  }
+
+  .step h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── TESTIMONIAL / CTA SECTION ── */
+  .cta-section {
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 50%,
+        rgba(35,72,192,0.2) 0%, transparent 70%);
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:none; }
+  }
+
+  /* ── DIVIDER ── */
+  .gold-divider {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    border-radius: 2px;
+    margin: 16px 0 20px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 32px; }
+    .section { padding: 80px 32px; }
+    .portals-grid { grid-template-columns: 1fr; gap: 20px; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .steps-container::before { display: none; }
+    .hero { padding: 120px 32px 60px; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .section { padding: 60px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps-container { grid-template-columns: 1fr; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { gap: 24px; }
+    .stat-divider { display: none; }
+    footer {
+      flex-direction: column;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .cta-section { padding: 80px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">B</div>
+    <span class="nav-name">Bless Dhi</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#portals">Portals</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="https://bless-dhi-frontend.vercel.app" target="_blank" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Hostel Management Platform</div>
+    <h1 class="hero-title">
+      Manage Every Hostel<br>
+      <span class="accent">Smarter, Together</span>
+    </h1>
+    <p class="hero-sub">
+      Bless Dhi Hostel System unifies your admin control, manager operations,
+      and client experience into one powerful, beautifully designed platform.
+    </p>
+    <div class="hero-actions">
+      <a href="https://bless-dhi-frontend.vercel.app/register" target="_blank" class="btn-gold">Get Started Free</a>
+      <a href="https://bless-dhi-frontend.vercel.app/login" target="_blank" class="btn-outline">Sign In</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Dedicated Portals</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Offline Ready</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">Qt 6</div>
+        <div class="stat-label">Powered</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Scalable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTALS -->
+<section class="section" id="portals">
+  <div style="text-align:center; margin-bottom: 16px;">
+    <div class="section-label">Three Portals, One System</div>
+    <h2 class="section-title">Built for Every Role</h2>
+    <div class="gold-divider" style="margin: 16px auto 0;"></div>
+    <p class="section-sub" style="margin: 16px auto 0;">
+      Each portal is purpose-built for its users —
+      from high-level system oversight to day-to-day hostel operations
+      and seamless client booking.
+    </p>
+  </div>
+
+  <div class="portals-grid">
+    <!-- Admin -->
+    <div class="portal-card admin reveal">
+      <div class="portal-icon">👑</div>
+      <div class="portal-tag">Admin</div>
+      <h3 class="portal-title">System Administrator</h3>
+      <p class="portal-desc">
+        Full control over the entire platform. Approve hostels,
+        manage all users, oversee system activity and maintain
+        data integrity from a unified dashboard.
+      </p>
+      <ul class="portal-features">
+        <li>Approve or reject hostel registrations</li>
+        <li>Manage all client and manager accounts</li>
+        <li>View system-wide statistics</li>
+        <li>Email and phone verification control</li>
+        <li>Activate or deactivate user accounts</li>
+      </ul>
+       <!-- Admin card -->
+       <a href="https://bless-dhi-frontend.vercel.app/login" target="_blank"
+         style="display:block;margin-top:24px;text-align:center;
+               background:rgba(201,168,76,0.15);color:#e8c96a;
+               border:1px solid rgba(201,168,76,0.3);
+               padding:10px;border-radius:10px;
+               text-decoration:none;font-size:13px;font-weight:600;">
+        Access Admin Portal →
+      </a>
+    </div>
+
+    <!-- Manager -->
+    <div class="portal-card manager reveal reveal-delay-1">
+      <div class="portal-icon">🏨</div>
+      <div class="portal-tag">Manager</div>
+      <h3 class="portal-title">Hostel Manager</h3>
+      <p class="portal-desc">
+        Everything a hostel manager needs. Register your property,
+        set up rooms, respond to bookings, upload media and
+        communicate directly with clients.
+      </p>
+      <ul class="portal-features">
+        <li>Register and edit hostel details</li>
+        <li>Add and manage room types and pricing</li>
+        <li>Approve or reject booking requests</li>
+        <li>Upload photos and videos to gallery</li>
+        <li>Post notices and reply to messages</li>
+      </ul>
+      <!-- Manager card -->
+      <a href="https://bless-dhi-frontend.vercel.app/register" target="_blank"
+        style="display:block;margin-top:24px;text-align:center;
+               background:rgba(74,127,247,0.15);color:#90b4ff;
+               border:1px solid rgba(74,127,247,0.3);
+               padding:10px;border-radius:10px;
+               text-decoration:none;font-size:13px;font-weight:600;">
+      Register as Manager →
+     </a>
+    </div>
+
+    <!-- Client -->
+    <div class="portal-card client reveal reveal-delay-2">
+      <div class="portal-icon">🔍</div>
+      <div class="portal-tag">Client</div>
+      <h3 class="portal-title">Client Portal</h3>
+      <p class="portal-desc">
+        A beautiful, intuitive interface for finding the perfect hostel.
+        Browse listings, view room options, send booking requests
+        and track everything in one place.
+      </p>
+      <ul class="portal-features">
+        <li>Browse and search available hostels</li>
+        <li>View rooms, pricing and media gallery</li>
+        <li>Send and track booking requests</li>
+        <li>Message hostel managers directly</li>
+        <li>Dashboard with booking history</li>
+      </ul>
+      <!-- Manager card -->
+      <a href="https://bless-dhi-frontend.vercel.app/register" target="_blank"
+        style="display:block;margin-top:24px;text-align:center;
+              background:rgba(74,127,247,0.15);color:#90b4ff;
+              border:1px solid rgba(74,127,247,0.3);
+              padding:10px;border-radius:10px;
+              text-decoration:none;font-size:13px;font-weight:600;">
+       Register as Manager →
+     </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-section" id="features">
+  <div class="features-header reveal">
+    <div class="section-label">Platform Capabilities</div>
+    <h2 class="section-title">Everything You Need</h2>
+    <div class="gold-divider" style="margin: 16px auto;"></div>
+    <p class="section-sub" style="margin: 0 auto;">
+      Bless Dhi is packed with features designed to make hostel
+      management effortless and professional.
+    </p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="feature-dot">🔐</div>
+      <div class="feature-text">
+        <h4>Verified Registration</h4>
+        <p>Email and phone verification with 6-digit OTP codes during account creation ensures every user is authentic.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-dot">📋</div>
+      <div class="feature-text">
+        <h4>Booking Management</h4>
+        <p>Clients send requests, managers approve or reject them, and every booking is tracked with full status history.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-dot">📸</div>
+      <div class="feature-text">
+        <h4>Media Gallery</h4>
+        <p>Managers upload photos and videos. Clients browse a rich media gallery with a built-in video player.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-dot">💬</div>
+      <div class="feature-text">
+        <h4>Direct Messaging</h4>
+        <p>Clients message hostel managers directly. Managers reply, mark messages as read, and stay connected.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-dot">📊</div>
+      <div class="feature-text">
+        <h4>Live Dashboards</h4>
+        <p>Every role has a live stats dashboard — pending bookings, unread messages, room availability and more.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-dot">🛏</div>
+      <div class="feature-text">
+        <h4>Room Type Control</h4>
+        <p>Add, edit and delete room types with pricing, availability, and descriptions for each hostel.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-dot">🔒</div>
+      <div class="feature-text">
+        <h4>Secure Authentication</h4>
+        <p>SHA-256 password hashing, role-based access control, and active/inactive account management.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-dot">📢</div>
+      <div class="feature-text">
+        <h4>Notice Board</h4>
+        <p>Managers post notices visible to clients. Keep tenants informed about hostel updates and announcements.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-dot">💾</div>
+      <div class="feature-text">
+        <h4>Offline Database</h4>
+        <p>Powered by SQLite — works fully offline with a persistent local database. No internet required to run.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-label">Getting Started</div>
+    <h2 class="section-title">How It Works</h2>
+    <div class="gold-divider" style="margin: 16px auto;"></div>
+    <p class="section-sub" style="margin: 16px auto 0;">
+      From installation to your first booking in four simple steps.
+    </p>
+  </div>
+
+  <div class="steps-container">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h4>Install the App</h4>
+      <p>Download and install Bless Dhi Hostel System on your Windows desktop. Runs on Qt 6.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <h4>Create Your Account</h4>
+      <p>Register as a client or manager. Verify your email and phone number with OTP codes.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <h4>Set Up Your Hostel</h4>
+      <p>Managers register their hostel, add rooms, upload media and await admin approval.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">4</div>
+      <h4>Start Booking</h4>
+      <p>Clients browse approved hostels, view rooms, and send booking requests directly to managers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="text-align:center;">Ready to Get Started?</div>
+    <h2 class="cta-title">
+      Your Hostel.<br>
+      <span style="background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        Fully Managed.
+      </span>
+    </h2>
+    <p class="cta-sub">
+      Join hostels already using Bless Dhi Hostel System to streamline
+      their operations, delight clients, and grow their business.
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://bless-dhi-frontend.vercel.app/register" target="_blank" class="btn-gold">Create Free Account</a>
+      <a href="https://bless-dhi-frontend.vercel.app/login" target="_blank" class="btn-outline">Sign In</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Bless Dhi Hostel System</div>
+  <ul class="footer-links">
+    <li><a href="#portals">Portals</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">
+    &copy; 2026 Bless Dhi Hostel System. All right reserved. Built with Qt 6.
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '14px 60px';
+    } else {
+      nav.style.padding = '20px 60px';
+    }
+  });
+
+  // Smooth number count-up for stats
+  function countUp(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Trigger count-up when stats are visible
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-number');
+        nums.forEach(n => {
+          const txt = n.textContent;
+          if (txt === '3')    countUp(n, 3);
+          if (txt === '100%') { countUp(n, 100, '%'); }
+        });
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsEl = document.querySelector('.hero-stats');
+  if (statsEl) statsObserver.observe(statsEl);
+</script>
+</body>
+</html>
